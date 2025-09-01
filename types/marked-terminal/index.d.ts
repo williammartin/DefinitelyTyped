@@ -1,14 +1,19 @@
-import { CardinalOptions } from "cardinal";
-import { Renderer } from "marked";
+import { MarkedExtension, Renderer } from "marked";
 import type { TerminalRendererOptions } from "./index.cjs";
 
 export { TerminalRendererOptions };
 
+export interface HighlightOptions {
+    language?: string | undefined;
+    ignoreIllegals?: boolean | undefined;
+    theme?: Record<string, string | string[]> | undefined;
+}
+
 export default class TerminalRenderer extends Renderer {
-    constructor(options?: TerminalRendererOptions, highlightOptions?: CardinalOptions);
+    constructor(options?: TerminalRendererOptions, highlightOptions?: HighlightOptions);
 }
 
 export function markedTerminal(
     options?: TerminalRendererOptions,
-    highlightOptions?: CardinalOptions,
-): TerminalRenderer;
+    highlightOptions?: HighlightOptions,
+): MarkedExtension;

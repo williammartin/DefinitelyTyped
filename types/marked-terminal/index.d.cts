@@ -1,7 +1,11 @@
 // Reference/dependency missing in chalk
 /// <reference types="node" />
 
-import { CardinalOptions } from "cardinal";
+interface HighlightOptions {
+    language?: string | undefined;
+    ignoreIllegals?: boolean | undefined;
+    theme?: Record<string, string | string[]> | undefined;
+}
 // @ts-ignore - should use `with { "resolution-mode": "import " }`
 // but typescript-eslint doesn't parse it yet. Once it does, we
 // should keep this ts-ignored version as a typesVersion, since
@@ -12,7 +16,7 @@ import type { ChalkInstance } from "chalk";
 // types - https://github.com/markedjs/marked/pull/3038.
 // We may need to keep this here as long as upstream
 // marked-terminal has such a wide version range for marked.
-import type { Renderer } from "marked";
+import type { MarkedExtension, Renderer } from "marked";
 
 export interface TerminalRendererOptions {
     code?: ChalkInstance | ((s: string) => string) | undefined;
@@ -31,6 +35,11 @@ export interface TerminalRendererOptions {
     link?: ChalkInstance | ((s: string) => string) | undefined;
     href?: ChalkInstance | ((s: string) => string) | undefined;
     text?: ChalkInstance | ((s: string) => string) | undefined;
+    image?: ChalkInstance | ((href: string, title: string, text: string) => string) | undefined;
+    br?: ChalkInstance | ((s: string) => string) | undefined;
+    checkbox?: ChalkInstance | ((checked: boolean) => string) | undefined;
+    tablerow?: ChalkInstance | ((s: string) => string) | undefined;
+    tablecell?: ChalkInstance | ((s: string, flags: { header: boolean; align: string | null }) => string) | undefined;
 
     /** Formats the bulletpoints and numbers for lists */
     list?: ((body: string, ordered?: boolean) => string) | undefined;
@@ -49,7 +58,7 @@ export interface TerminalRendererOptions {
     /** Whether or not to show emojis */
     emoji?: boolean | undefined;
 
-    /** Options passed to cli-table */
+    /** Options passed to cli-table3 */
     tableOptions?: any;
 
     /** The size of tabs in number of spaces or as tab characters */
@@ -57,12 +66,12 @@ export interface TerminalRendererOptions {
 }
 
 declare class TerminalRenderer extends Renderer {
-    constructor(options?: TerminalRendererOptions, highlightOptions?: CardinalOptions);
+    constructor(options?: TerminalRendererOptions, highlightOptions?: HighlightOptions);
 }
 
 export function markedTerminal(
     options?: TerminalRendererOptions,
-    highlightOptions?: CardinalOptions,
-): TerminalRenderer;
+    highlightOptions?: HighlightOptions,
+): MarkedExtension;
 
 export default TerminalRenderer;
